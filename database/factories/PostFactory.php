@@ -20,7 +20,7 @@ class PostFactory extends Factory
     public function definition()
     {
         $title = fake()->sentence();
-        $slug = str($title)->slug();
+        $slug = str($title)->slug()->toString();
 
         return [
             'user_id' => rand(1, 10),

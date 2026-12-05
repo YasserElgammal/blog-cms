@@ -28,7 +28,7 @@ class PostManagementTest extends TestCase
             'category_id' => $category->id,
             'status' => '1',
             'tags' => $tags->modelKeys(),
-            'image' => UploadedFile::fake()->image('cover.jpg'),
+            'image' => $this->fakeImage('cover.png'),
         ]);
 
         $response->assertRedirect(route('admin.post.index'));
@@ -43,7 +43,7 @@ class PostManagementTest extends TestCase
     {
         Storage::fake('public');
         [$writer, $category] = $this->writerAndCategory();
-        $oldImage = UploadedFile::fake()->image('old.jpg')->store('images/posts', 'public');
+        $oldImage = $this->fakeImage('old.png')->store('images/posts', 'public');
         $post = Post::factory()->create([
             'user_id' => $writer->id,
             'category_id' => $category->id,
@@ -57,7 +57,7 @@ class PostManagementTest extends TestCase
             'content' => str_repeat('Updated content ', 3),
             'category_id' => $category->id,
             'status' => '1',
-            'image' => UploadedFile::fake()->image('new.jpg'),
+            'image' => $this->fakeImage('new.png'),
         ]);
 
         $response->assertRedirect(route('admin.post.index'));
@@ -72,7 +72,7 @@ class PostManagementTest extends TestCase
     {
         Storage::fake('public');
         [$writer, $category] = $this->writerAndCategory();
-        $image = UploadedFile::fake()->image('cover.jpg')->store('images/posts', 'public');
+        $image = $this->fakeImage('cover.png')->store('images/posts', 'public');
         $post = Post::factory()->create([
             'user_id' => $writer->id,
             'category_id' => $category->id,
@@ -100,7 +100,7 @@ class PostManagementTest extends TestCase
             'category_id' => $category->id,
             'status' => '1',
             'tags' => [$tag->id, $tag->id, 999999],
-            'image' => UploadedFile::fake()->image('cover.jpg'),
+            'image' => $this->fakeImage('cover.png'),
         ])->assertSessionHasErrors(['tags.1', 'tags.2']);
 
         $this->assertDatabaseMissing('posts', ['slug' => 'invalid-tags-post']);
@@ -112,5 +112,15 @@ class PostManagementTest extends TestCase
         $category = Category::factory()->create(['user_id' => $writer->id]);
 
         return [$writer, $category];
+    }
+
+    private function fakeImage(string $name): UploadedFile
+    {
+        $png = base64_decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+            true,
+        );
+
+        return UploadedFile::fake()->createWithContent($name, $png);
     }
 }
