@@ -29,7 +29,7 @@ class User extends Authenticatable
         'url_fb',
         'url_insta',
         'url_twitter',
-        'url_linkedin'
+        'url_linkedin',
     ];
 
     /**
@@ -78,7 +78,7 @@ class User extends Authenticatable
 
     public function getRole($role_name)
     {
-        return SELF::role()->whereName($role_name)->exists();
+        return self::role()->whereName($role_name)->exists();
     }
 
     public function comments()
@@ -86,12 +86,11 @@ class User extends Authenticatable
         return $this->hasMany(Comment::class);
     }
 
-
     public static function boot()
     {
         parent::boot();
         static::updating(function ($user) {
-            if ($user->isDirty('avatar') && !is_null($user->getRawOriginal('avatar'))) {
+            if ($user->isDirty('avatar') && ! is_null($user->getRawOriginal('avatar'))) {
                 Storage::delete($user->getRawOriginal('avatar'));
             }
         });

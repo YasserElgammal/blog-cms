@@ -9,20 +9,20 @@ use Tests\Traits\CreatesBasicData;
 
 class PageControllerTest extends TestCase
 {
-    use RefreshDatabase, CreatesBasicData;
+    use CreatesBasicData, RefreshDatabase;
 
     public function test_it_returns_page_by_slug()
     {
         // Arrange
         $basicData = $this->createBasicData();
-        $user      = $basicData['user'];
+        $user = $basicData['user'];
 
         $page = Page::factory()->create([
-            'name'    => 'About Us',
-            'slug'    => 'about-us',
+            'name' => 'About Us',
+            'slug' => 'about-us',
             'content' => 'This is the about page content.',
-            'navbar'  => true,
-            'footer'  => false,
+            'navbar' => true,
+            'footer' => false,
             'user_id' => $user->id,
         ]);
 

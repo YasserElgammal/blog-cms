@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\{Category, Post, Tag, User};
+use App\Models\Category;
+use App\Models\Post;
+use App\Models\Tag;
+use App\Models\User;
 
 class AdminController extends Controller
 {
@@ -15,7 +18,7 @@ class AdminController extends Controller
         $users = User::count();
         $news_letter_users = User::where('news_letter', true)->count();
 
-        $statistics  = [
+        $statistics = [
             ['label' => 'Categories', 'value' => $categories],
             ['label' => 'Posts', 'value' => $posts],
             ['label' => 'Tags', 'value' => $tags],

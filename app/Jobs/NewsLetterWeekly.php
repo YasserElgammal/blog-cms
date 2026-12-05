@@ -38,7 +38,7 @@ class NewsLetterWeekly implements ShouldQueue
         $subscribed_users = User::select('email')->where('news_letter', true)->pluck('email');
 
         // get website email and name
-        $website_details = Setting::select('contact_mail', 'site_name')->where('id',1)->first();
+        $website_details = Setting::select('contact_mail', 'site_name')->where('id', 1)->first();
 
         foreach ($subscribed_users as $email) {
             Mail::to($email)->send(new NewsLetter($website_details->site_name, $website_details->contact_mail, $posts));

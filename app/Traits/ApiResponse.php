@@ -18,6 +18,7 @@ trait ApiResponse
             'message' => $message,
             'data' => $data ?? $this->response()->getData(true),
         ];
+
         return response($response, $code);
     }
 }

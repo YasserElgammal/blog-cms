@@ -25,24 +25,14 @@ class PostRequest extends FormRequest
     public function rules()
     {
         return [
-            'title' => ['required', 'min:3'],
-            'content' => ['required', 'min:20'],
+            'title' => ['required', 'string', 'min:3', 'max:255'],
+            'content' => ['required', 'string', 'min:20'],
             'category_id' => ['required', 'exists:categories,id'],
-            'slug' => ['required', Rule::unique('posts')->ignore($this?->post?->id)],
+            'slug' => ['required', 'string', 'max:255', Rule::unique('posts')->ignore($this?->post?->id)],
             'status' => ['required', 'boolean'],
-            'image' => ['image', 'mimes:jpeg,png,jpg', 'max:2048', Rule::requiredIf(!$this?->post?->id)],
-            'tags' => ['exists:tags,id'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048', Rule::requiredIf(! $this?->post?->id)],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['integer', 'distinct', 'exists:tags,id'],
         ];
-    }
-
-    public function validated($key = null, $default = null)
-    {
-        $data = parent::validated();
-
-        if ($this->isMethod('post')) {
-            $data['user_id'] = auth()->id();
-        }
-
-        return $data;
     }
 }

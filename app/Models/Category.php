@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Category extends Model
 {
     use HasFactory;
+
     protected $fillable = ['name', 'slug', 'user_id', 'parent_id'];
 
     // One to many realtionship
@@ -25,7 +26,7 @@ class Category extends Model
     // I use this function to get Active Posts in the current category
     public function publishedPosts()
     {
-        return SELF::posts()->with(['user:id,name', 'category'])->published();
+        return $this->posts()->with(['user:id,name', 'category'])->published();
     }
 
     public function parent()

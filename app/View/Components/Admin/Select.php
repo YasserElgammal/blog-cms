@@ -7,11 +7,17 @@ use Illuminate\View\Component;
 class Select extends Component
 {
     public $label;
+
     public $name;
+
     public $options;
+
     public $value;
+
     public $required;
+
     public $placeholder;
+
     public $icon;
 
     public function __construct(

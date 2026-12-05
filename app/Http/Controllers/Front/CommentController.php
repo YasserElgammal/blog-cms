@@ -12,11 +12,13 @@ class CommentController extends Controller
 {
     public function makeComment(CommentRequest $request, Post $post)
     {
+        abort_unless($post->status, 404);
+
         $validated = $request->validated();
 
         $post->comments()->create([
             'user_id' => Auth::id(),
-            'body' => $validated['body']
+            'body' => $validated['body'],
         ]);
 
         return back()->with('message', 'Comment Created !');
@@ -24,9 +26,10 @@ class CommentController extends Controller
 
     public function destroy(Comment $comment)
     {
+        $this->authorize('delete', $comment);
+
         $comment->delete();
 
         return back()->with('message', 'Comment Deleted');
     }
-
 }

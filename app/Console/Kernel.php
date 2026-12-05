@@ -10,13 +10,12 @@ class Kernel extends ConsoleKernel
     /**
      * Define the application's command schedule.
      *
-     * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
      * @return void
      */
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('cache:prune-stale-tags')->hourly();
-        $schedule->call('App\Jobs\NewsLetterWeekly')->weekly()->sundays()->at('09:00');;
+        $schedule->call('App\Jobs\NewsLetterWeekly')->weekly()->sundays()->at('09:00');
         // $schedule->command('inspire')->hourly();
     }
 

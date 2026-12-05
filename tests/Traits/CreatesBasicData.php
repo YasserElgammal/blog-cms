@@ -28,13 +28,13 @@ trait CreatesBasicData
 
         // Create category
         $category = Category::factory()->create([
-            'name'    => 'Tech',
-            'slug'    => 'tech',
+            'name' => 'Tech',
+            'slug' => 'tech',
             'user_id' => $user->id,
         ]);
 
         return [
-            'user'     => $user,
+            'user' => $user,
             'category' => $category,
         ];
     }

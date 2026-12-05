@@ -9,7 +9,7 @@ class Page extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'slug','content', 'navbar', 'footer', 'user_id'];
+    protected $fillable = ['name', 'slug', 'content', 'navbar', 'footer', 'user_id'];
 
     // One to many realtionship -> Users has many Page
     public function user()
