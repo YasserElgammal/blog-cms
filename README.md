@@ -193,7 +193,7 @@ Contributions are welcome. Create a focused branch, include tests for behavioral
 
 ## Author
 
-- [Portfolio](https://www.yasserelgammal.github.io)
+- [Portfolio](https://yasserelgammal.github.io)
 - [LinkedIn](https://www.linkedin.com/in/elgammal)
 - [YouTube](https://www.youtube.com/@yasser.elgammal)
 - [Dev.to](https://dev.to/yasserelgammal)
