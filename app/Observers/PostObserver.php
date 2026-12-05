@@ -14,7 +14,7 @@ class PostObserver
 
     public function updating(Post $post)
     {
-        if (!request()->routeIs('post.show')) {
+        if (! request()->routeIs('post.show')) {
             $post->user_id = Auth::id();
         }
     }

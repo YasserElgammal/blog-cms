@@ -7,11 +7,17 @@ use Illuminate\View\Component;
 class Input extends Component
 {
     public $label;
+
     public $name;
+
     public $value;
+
     public $type;
+
     public $icon;
+
     public $placeholder;
+
     public $required;
 
     public function __construct(

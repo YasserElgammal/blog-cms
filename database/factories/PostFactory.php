@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
-use Illuminate\Support\Facades\File;
+use App\Models\Post;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Post>
+ * @extends Factory<Post>
  */
 class PostFactory extends Factory
 {
@@ -20,18 +20,16 @@ class PostFactory extends Factory
     public function definition()
     {
         $title = fake()->sentence();
-        $slug = str($title)->slug();
-
+        $slug = str($title)->slug()->toString();
 
         return [
-            'user_id' => rand(1,10),
-            'category_id' => rand(1,5),
+            'user_id' => rand(1, 10),
+            'category_id' => rand(1, 5),
             'title' => $title,
             'content' => fake()->paragraph(6),
             'status' => fake()->boolean(),
             'slug' => $slug,
             'image' => null,
-            'content' => fake()->paragraph(),
         ];
     }
 }

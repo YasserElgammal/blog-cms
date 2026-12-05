@@ -29,7 +29,7 @@ class UpdateAccountRequest extends FormRequest
             'url_insta' => ['required', 'url'],
             'url_twitter' => ['required', 'url'],
             'url_linkedin' => ['required', 'url'],
-            'bio' => ['required', 'min:4']
+            'bio' => ['required', 'min:4'],
         ];
     }
 }

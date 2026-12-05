@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Page;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Page>
+ * @extends Factory<Page>
  */
 class PageFactory extends Factory
 {
@@ -18,8 +19,9 @@ class PageFactory extends Factory
     {
         $name = fake()->unique()->word();
         $slug = str($name)->slug();
+
         return [
-            'user_id' => rand(1,10),
+            'user_id' => rand(1, 10),
             'name' => $name,
             'content' => fake()->paragraph(6),
             'navbar' => fake()->boolean(),

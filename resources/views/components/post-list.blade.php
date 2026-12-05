@@ -35,7 +35,7 @@
 
                 <div class="flex items-center gap-2">
                     <i class="fas fa-calendar-alt text-gray-400"></i>
-                    <span>{{ $post->created_at }}</span>
+                    <span>{{ $post->created_at_human }}</span>
                 </div>
             </div>
 

@@ -3,10 +3,17 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\{PostRequest, SearchRequest};
-use App\Models\{Category, Post, Tag};
+use App\Http\Requests\Admin\PostRequest;
+use App\Http\Requests\Admin\SearchRequest;
+use App\Models\Category;
+use App\Models\Post;
+use App\Models\Tag;
 use App\Traits\SlugCreater;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class PostController extends Controller
 {
@@ -20,7 +27,7 @@ class PostController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function index()
     {
@@ -38,7 +45,7 @@ class PostController extends Controller
     /**
      * Show the form for creating a new resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function create()
     {
@@ -51,21 +58,31 @@ class PostController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param  Request  $request
+     * @return Response
      */
     public function store(PostRequest $request)
     {
-        $post_data = $request->safe()->except('image');
+        $postData = $request->safe()->except(['image', 'tags']);
+        $postData['user_id'] = $request->user()->id;
+        $imagePath = null;
 
-        if ($request->hasfile('image')) {
-            $post_data['image'] = $request->file('image')->store('images/posts');
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('images/posts', 'public');
+            $postData['image'] = $imagePath;
         }
 
-        $post = Post::create($post_data);
+        try {
+            DB::transaction(function () use ($postData, $request) {
+                $post = Post::create($postData);
+                $post->tags()->sync($request->input('tags', []));
+            });
+        } catch (Throwable $exception) {
+            if ($imagePath) {
+                Storage::disk('public')->delete($imagePath);
+            }
 
-        if ($request->has('tags')) {
-            $post->tags()->attach($request->tags);
+            throw $exception;
         }
 
         return to_route('admin.post.index')->with('message', trans('admin.post_created'));
@@ -75,7 +92,7 @@ class PostController extends Controller
      * Show the form for editing the specified resource.
      *
      * @param  int  $id
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function edit(Post $post)
     {
@@ -88,22 +105,36 @@ class PostController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  Request  $request
      * @param  int  $id
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function update(PostRequest $request, Post $post)
     {
-        $post_data = $request->safe()->except('image');
+        $postData = $request->safe()->except(['image', 'tags']);
+        $oldImagePath = $post->getRawOriginal('image');
+        $newImagePath = null;
 
-        if ($request->hasfile('image')) {
-            $post_data['image'] = $request->file('image')->store('images/posts');
+        if ($request->hasFile('image')) {
+            $newImagePath = $request->file('image')->store('images/posts', 'public');
+            $postData['image'] = $newImagePath;
         }
 
-        $post->update($post_data);
+        try {
+            DB::transaction(function () use ($post, $postData, $request) {
+                $post->update($postData);
+                $post->tags()->sync($request->input('tags', []));
+            });
+        } catch (Throwable $exception) {
+            if ($newImagePath) {
+                Storage::disk('public')->delete($newImagePath);
+            }
 
-        if ($request->has('tags')) {
-            $post->tags()->sync($request->tags);
+            throw $exception;
+        }
+
+        if ($newImagePath && $oldImagePath) {
+            Storage::disk('public')->delete($oldImagePath);
         }
 
         return to_route('admin.post.index')->with('message', trans('admin.post_updated'));
@@ -113,11 +144,17 @@ class PostController extends Controller
      * Remove the specified resource from storage.
      *
      * @param  int  $id
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function destroy(Post $post)
     {
-        $post->delete();
+        $imagePath = $post->getRawOriginal('image');
+
+        DB::transaction(fn () => $post->delete());
+
+        if ($imagePath) {
+            Storage::disk('public')->delete($imagePath);
+        }
 
         return back()->with('message', trans('admin.post_deleted'));
     }

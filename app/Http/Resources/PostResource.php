@@ -3,7 +3,6 @@
 namespace App\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Route;
 
 class PostResource extends JsonResource
 {
@@ -19,7 +18,7 @@ class PostResource extends JsonResource
             'created_at' => $this->created_at,
             $this->mergeWhen($routeShowPost, [
                 'content' => $this->content,
-                'comments' => CommentResource::collection($this->whenLoaded('comments'))
+                'comments' => CommentResource::collection($this->whenLoaded('comments')),
             ]),
             'user' => UserResource::make($this->whenLoaded('user')),
             'category' => GeneralResource::make($this->whenLoaded('category')),

@@ -1,19 +1,18 @@
 <x-admin-layout>
-    <div class="w-full min-h-screen bg-gray-50 flex flex-col">
-        <main class="flex-grow p-8">
+    <div class="space-y-6 pb-8">
 
-            {{-- Header --}}
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <h1 class="text-3xl font-semibold text-gray-800">User Profile</h1>
-                    <p class="text-gray-500">Update your public information and social profiles.</p>
-                </div>
-
-                <a href="{{ url()->previous() }}"
-                    class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 text-sm font-medium rounded-lg border border-gray-300 shadow-sm hover:bg-gray-200 transition">
-                    <i class="fas fa-arrow-left mr-2"></i> Back
-                </a>
+        {{-- Header --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-semibold text-gray-800">User Profile</h1>
+                <p class="text-sm text-gray-500 mt-1">Update your public information, account details, password, and social profiles.</p>
             </div>
+
+            <a href="{{ url()->previous() }}"
+                class="shrink-0 self-start sm:self-auto inline-flex items-center px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-lg border border-gray-300 shadow-sm hover:bg-gray-50 transition">
+                <i class="fas fa-arrow-left mr-2"></i> Back
+            </a>
+        </div>
 
             {{-- Card --}}
             <div class="bg-white shadow-sm rounded-xl overflow-hidden border border-gray-100">
@@ -115,10 +114,25 @@
                 </div>
             </div>
 
-            <div class="mt-6 text-xs text-gray-500">
-                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-gray-100">Tip</span>
-                Use real and consistent social URLs to help users find you easily.
+        {{-- Account Information (Name & Email) --}}
+        <div class="bg-white shadow-sm rounded-xl border border-gray-100 p-6 md:p-8">
+            <div class="max-w-xl">
+                @include('profile.partials.update-profile-information-form')
             </div>
-        </main>
+        </div>
+
+        {{-- Update Password --}}
+        <div class="bg-white shadow-sm rounded-xl border border-gray-100 p-6 md:p-8">
+            <div class="max-w-xl">
+                @include('profile.partials.update-password-form')
+            </div>
+        </div>
+
+        {{-- Delete Account --}}
+        <div class="bg-white shadow-sm rounded-xl border border-red-100 p-6 md:p-8">
+            <div class="max-w-xl">
+                @include('profile.partials.delete-user-form')
+            </div>
+        </div>
     </div>
 </x-admin-layout>

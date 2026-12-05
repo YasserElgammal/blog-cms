@@ -2,6 +2,7 @@
 
 namespace App\View\Components;
 
+use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class AdminLayout extends Component
@@ -19,11 +20,12 @@ class AdminLayout extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return \Illuminate\Contracts\View\View|\Closure|string
+     * @return View|\Closure|string
      */
     public function render()
     {
         $user_avatar = auth()->user()->avatar;
+
         return view('admin.layouts.admin', compact('user_avatar'));
     }
 }

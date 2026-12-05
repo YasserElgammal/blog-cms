@@ -32,7 +32,7 @@ class PageRequest extends FormRequest
             'content' => ['required', 'min:10'],
             'navbar' => ['required', 'boolean'],
             'footer' => ['required', 'boolean'],
-            'user_id' => ['required', 'exists:users,id']
+            'user_id' => ['required', 'exists:users,id'],
         ];
     }
 
