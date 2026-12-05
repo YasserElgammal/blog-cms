@@ -13,7 +13,7 @@ trait SlugCreater
         $slug = Str::slug($model == Post::class ? $request->title : $request->name);
 
         if ($model::where('slug', $slug)->exists()) {
-            $slug = $slug . '-' . Str::random(2);
+            $slug = $slug.'-'.Str::random(2);
         }
 
         return $slug;

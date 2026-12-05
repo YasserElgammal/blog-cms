@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Traits\SlugCreater;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PageRequest;
-use Illuminate\Http\Request;
 use App\Models\Page;
+use App\Traits\SlugCreater;
+use Illuminate\Http\Request;
 
 class PageController extends Controller
 {

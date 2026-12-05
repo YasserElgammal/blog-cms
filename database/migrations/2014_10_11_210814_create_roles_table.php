@@ -21,7 +21,7 @@ return new class extends Migration
         });
 
         $roles = ['Admin', 'Writer', 'User'];
-        foreach ($roles as $role){
+        foreach ($roles as $role) {
             Role::create(['name' => $role]);
         }
     }

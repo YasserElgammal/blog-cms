@@ -2,17 +2,17 @@
 
 namespace Tests\Feature\Front;
 
-use App\Models\Post;
 use App\Models\Category;
-use App\Models\Setting;
+use App\Models\Post;
 use App\Models\User;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use Tests\Traits\CreatesBasicData;
 
 class CategoryControllerTest extends TestCase
 {
-    use RefreshDatabase, CreatesBasicData;
+    use CreatesBasicData, RefreshDatabase;
 
     public function test_it_returns_published_posts_in_homepage()
     {
@@ -26,16 +26,16 @@ class CategoryControllerTest extends TestCase
 
         // Published post (must be visible)
         $publishedPost = Post::factory()->create([
-            'user_id'     => $user->id,
+            'user_id' => $user->id,
             'category_id' => $category->id,
-            'status'      => true, // مطابق للـ scope published()
+            'status' => true, // مطابق للـ scope published()
         ]);
 
         // Draft post (must NOT be visible)
         $draftPost = Post::factory()->create([
-            'user_id'     => $user->id,
+            'user_id' => $user->id,
             'category_id' => $category->id,
-            'status'      => false,
+            'status' => false,
         ]);
 
         // Act
@@ -69,9 +69,9 @@ class CategoryControllerTest extends TestCase
 
         // Create 30 published posts belonging to the user and category
         Post::factory()->count(30)->create([
-            'user_id'     => $user->id,
+            'user_id' => $user->id,
             'category_id' => $category->id,
-            'status'      => true, // published
+            'status' => true, // published
         ]);
 
         // Act
@@ -80,7 +80,7 @@ class CategoryControllerTest extends TestCase
         // Assert
         $response->assertStatus(200);
 
-        /** @var \Illuminate\Contracts\Pagination\LengthAwarePaginator $posts */
+        /** @var LengthAwarePaginator $posts */
         $posts = $response->viewData('posts');
 
         // Assert pagination matches app config

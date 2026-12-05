@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Setting extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'site_name',
         'description',
@@ -17,6 +18,6 @@ class Setting extends Model
         'url_fb',
         'url_insta',
         'url_twitter',
-        'url_linkedin'
+        'url_linkedin',
     ];
 }

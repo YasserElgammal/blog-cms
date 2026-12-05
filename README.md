@@ -1,136 +1,199 @@
-<p align="center">
-  <a href="https://laravel.com" target="_blank">
-    <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo">
-  </a>
-</p>
+# Blog CMS
 
-### Project Description
-This is a **CMS Blog built with Laravel**.  
-It includes a full-featured control panel with user role management.  
+A Laravel-based content management system for publishing posts, organizing content, moderating comments, and managing a role-based editorial workflow.
 
-🎥 [Recorded Video Demo](https://youtu.be/HUvpQ2WR9rg "Recorded Video for the whole project")  
-📅 Recorded on **January 16, 2023** ⚠️ **Note:** The project has received many updates since this recording.
+[Watch the project demo](https://youtu.be/HUvpQ2WR9rg) · [View screenshots](#screenshots)
 
----
+> The video was recorded on January 16, 2023. The codebase has evolved since then.
 
-### Tech Stack & Features
-- Laravel Framework 11  
-- TailwindCSS (front & admin)  
-- Laravel Policies & Gates  
-- Laravel Mail  
-- Laravel Queues (weekly Newsletter)  
-- Custom Validation Rules  
-- Comments (Polymorphic relationship)  
-- One-to-Many & Many-to-Many relationships between models  
-- Post Views Count using Cookies  
-- Faker & Database Seeder  
-- jQuery  
-- SEO-friendly Slug URLs  
+## Features
 
----
+- Public blog with posts, categories, tags, custom pages, and author profiles
+- Draft and published post states with SEO-friendly slug URLs
+- Cookie-based post view counting
+- Authenticated comments with owner-only deletion
+- Admin and writer dashboards protected by Laravel policies and gates
+- Site settings, user, role, content, and media management
+- Public read-only API for posts and categories
+- Queued weekly newsletter scheduled for Sunday at 09:00
+- Responsive Tailwind CSS interface with Alpine.js and Vite
+- Database factories, seed data, and automated tests
 
-### Screenshots
+## Roles and permissions
 
-#### Database Schema
-<img src="screenshot/schema-database-blog-cms-Yasser-Elgammal.png" width="750" alt="Database Schema - BlogCMS - YasserElgammal">
+| Role | Access |
+| --- | --- |
+| Admin | Full access to settings, users, roles, categories, pages, posts, and tags |
+| Writer | Access to the admin panel and management of their own posts and tags |
+| User | Public account, profile, and comment features |
 
-#### Admin Panel
-<img src="screenshot/admin-panel-admin.png" width="750" alt="Admin Panel - BlogCMS - YasserElgammal">
+Authorization is enforced by policies and gates. Avoid depending on the numeric role IDs in application integrations; use the role names instead.
 
-#### Writer Panel
-<img src="screenshot/admin-panel-writer.png" width="750" alt="Writer Panel - BlogCMS - YasserElgammal">
+## Technology
 
-#### Front Blog
-<img src="screenshot/blog-front.png" width="750" alt="Front Blog - BlogCMS - YasserElgammal">
-
-#### Front Blog - Post View
-<img src="screenshot/post-view.png" width="750" alt="Front Blog - PostView - BlogCMS - YasserElgammal">
-
----
-
-### Project Functionality
-
-#### Admin Panel
-- Edit general blog information  
-- Create / Update / Delete Categories, Posts, Tags, and Custom Pages  
-- Manage Roles  
-
-#### Writer Panel
-- Create, Update, and Delete own Posts  
-- Create, Update, and Delete Tags  
-
----
-
-### Roles
-
-| Role Name | Role_ID |
-|-----------|---------|
-| Admin     | 1       |
-| Writer    | 2       |
-| User      | 3       |
-
----
-
-### Gate Function
-A gate filter is applied when logging into the admin panel:  
-- **Admin** → full access to manage the blog  
-- **Writer** → limited functionality  
-
----
-
-### API Routes
-
-| Method | Endpoint              | Description                           |
-|--------|-----------------------|---------------------------------------|
-| GET    | api/categories        | Show all categories                   |
-| GET    | api/categories/{id}   | Show all posts inside a category      |
-| GET    | api/posts             | Show all posts                        |
-| GET    | api/posts/{id}        | Show a specific post                  |
-
----
+- PHP 8.2+
+- Laravel 12
+- MySQL, PostgreSQL, or SQLite
+- Tailwind CSS 3
+- Alpine.js
+- Vite 6
+- PHPUnit 11
 
 ## Requirements
-- PHP >= 8.2  
-- MySQL (or another supported database)  
-- Composer  
-- NodeJS  
 
----
+Install the following before setting up the project:
 
-### Installation
-1. Clone the project  
-2. Run `composer install` and `npm install`  
-3. Copy `.env.example` to `.env`  
-4. Run `php artisan key:generate`  
-5. Update database credentials in `.env`  
-6. Run migrations: `php artisan migrate`  
-   - Optionally, run `php artisan db:seed` to populate sample data with Faker  
-7. Start the server: `php artisan serve`  
+- PHP 8.2 or newer with the extensions required by Laravel
+- Composer
+- Node.js 18 or newer and npm
+- A supported database server; SQLite can be used for development and tests
 
----
+## Installation
 
-### Demo Account
-- Admin URL: [http://127.0.0.1:8000/admin](http://127.0.0.1:8000/admin)  
-- Email: `admin@example.com`  
-- Password: `password`  
+1. Clone the repository and enter its directory.
 
----
+2. Install backend and frontend dependencies:
 
-## About Me
+   ```bash
+   composer install
+   npm install
+   ```
 
-I am a Backend Developer with 4+ years of experience, specializing in PHP and the Laravel framework. I have expertise in building RESTful APIs, working with MySQL databases, and applying software architecture patterns such as MVC and HMVC.  
+3. Create the environment file:
 
-I also have experience with TailwindCSS for modern, responsive styling and Laravel Livewire for building dynamic, reactive user interfaces. I am committed to writing clean, well-documented, and maintainable code while continuously improving my skills.  
+   ```bash
+   # Linux or macOS
+   cp .env.example .env
 
-I enjoy sharing knowledge through various channels, and I’m always eager to take on new challenges to grow both personally and professionally.  
+   # Windows PowerShell
+   Copy-Item .env.example .env
+   ```
 
-- [LinkedIn](https://www.linkedin.com/in/elgammal)  
-- [YouTube](https://www.youtube.com/@yasser.elgammal)  
-- [Dev.to](https://dev.to/yasserelgammal)  
+4. Generate the application key:
 
----
+   ```bash
+   php artisan key:generate
+   ```
+
+5. Configure the database and mail settings in `.env`, then create the schema and sample data:
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+6. Expose files stored on the public disk and build the frontend assets:
+
+   ```bash
+   php artisan storage:link
+   npm run build
+   ```
+
+7. Start the application:
+
+   ```bash
+   php artisan serve
+   ```
+
+The blog is available at `http://127.0.0.1:8000` and the control panel at `http://127.0.0.1:8000/admin`.
+
+## Local development
+
+Run the application and Vite development server in separate terminals:
+
+```bash
+php artisan serve
+npm run dev
+```
+
+When using an asynchronous queue connection, run a queue worker as well:
+
+```bash
+php artisan queue:work
+```
+
+To execute scheduled tasks locally:
+
+```bash
+php artisan schedule:work
+```
+
+## Testing and code style
+
+The test suite uses an in-memory SQLite database by default.
+
+```bash
+php artisan test
+vendor/bin/pint --test
+```
+
+On Windows, Pint can also be run as `vendor\bin\pint --test`.
+
+## API
+
+The API is read-only and uses the `/api` prefix.
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/posts` | List posts |
+| `GET` | `/api/posts/{post}` | Retrieve one post |
+| `GET` | `/api/categories` | List categories |
+| `GET` | `/api/categories/{category}` | Retrieve one category |
+
+The application does not expose an HTTP endpoint for executing Artisan commands.
+
+## Queues and scheduler
+
+The weekly newsletter is scheduled for Sunday at 09:00 in the application's configured timezone. Production environments should:
+
+- use an asynchronous `QUEUE_CONNECTION`;
+- keep `php artisan queue:work` running under a process supervisor;
+- invoke `php artisan schedule:run` every minute through cron or the platform scheduler.
+
+Example cron entry:
+
+```cron
+* * * * * cd /path/to/blog-cms && php artisan schedule:run >> /dev/null 2>&1
+```
+
+## Production checklist
+
+- Set `APP_ENV=production` and `APP_DEBUG=false`.
+- Use a unique application key and production credentials.
+- Serve the application from its `public` directory.
+- Configure HTTPS, mail, queue, cache, and backups.
+- Run `php artisan migrate --force` during deployment.
+- Run `php artisan optimize` after deploying the new release.
+- Build assets with `npm ci && npm run build`.
+
+## Screenshots
+
+### Database schema
+
+![Database schema](screenshot/schema-database-blog-cms-Yasser-Elgammal.png)
+
+### Admin panel
+
+![Admin panel](screenshot/admin-panel-admin.png)
+
+### Writer panel
+
+![Writer panel](screenshot/admin-panel-writer.png)
+
+### Public blog
+
+![Public blog](screenshot/blog-front.png)
+
+### Post page
+
+![Post page](screenshot/post-view.png)
 
 ## Contributing
 
-Contributions are always welcome! 🎉  
-If you’d like to improve this project, feel free to fork the repo and open a pull request.  
+Contributions are welcome. Create a focused branch, include tests for behavioral changes, run the test and formatting commands, and open a pull request describing the motivation and impact.
+
+## Author
+
+- [Portfolio](https://www.yasserelgammal.github.io)
+- [LinkedIn](https://www.linkedin.com/in/elgammal)
+- [YouTube](https://www.youtube.com/@yasser.elgammal)
+- [Dev.to](https://dev.to/yasserelgammal)

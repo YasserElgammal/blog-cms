@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Category>
+ * @extends Factory<Category>
  */
 class CategoryFactory extends Factory
 {
@@ -18,8 +19,9 @@ class CategoryFactory extends Factory
     {
         $name = fake()->unique()->word();
         $slug = str($name)->slug();
+
         return [
-            'user_id' => rand(1,10),
+            'user_id' => rand(1, 10),
             'name' => $name,
             'slug' => $slug,
         ];

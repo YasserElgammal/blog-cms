@@ -4,7 +4,11 @@ namespace App\Providers;
 
 // use Illuminate\Support\Facades\Gate;
 
+use App\Models\Comment;
+use App\Models\Post;
 use App\Models\User;
+use App\Policies\CommentPolicy;
+use App\Policies\PostPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -16,7 +20,8 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        // 'App\Models\Model' => 'App\Policies\ModelPolicy',
+        Comment::class => CommentPolicy::class,
+        Post::class => PostPolicy::class,
     ];
 
     /**
@@ -28,22 +33,10 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        Gate::before(function ($user) {
-            if ($user->role->name == 'Admin') {
-                return true;
-            }
-        });
+        Gate::before(fn (User $user) => $user->role?->name === 'Admin' ? true : null);
 
-        Gate::define('admin-login', function (User $user) {
-            if ($user->role->name == 'Writer') {
-                return true;
-            }
-        });
+        Gate::define('admin-login', fn (User $user) => $user->role?->name === 'Writer');
 
-        Gate::define('admin-only', function (User $user) {
-            if ($user->role->name == 'Admin') {
-                return true;
-            }
-        });
+        Gate::define('admin-only', fn (User $user) => $user->role?->name === 'Admin');
     }
 }

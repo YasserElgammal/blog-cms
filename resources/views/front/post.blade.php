@@ -30,7 +30,7 @@
                     By
                     <span class="font-semibold text-gray-700">{{ $post->user->name }}</span>
                     <span class="mx-1">•</span>
-                    {{ $post->created_at }}
+                    {{ $post->created_at_human }}
                 </p>
 
                 {{-- Content --}}

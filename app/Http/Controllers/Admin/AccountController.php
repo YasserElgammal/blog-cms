@@ -4,26 +4,27 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateAccountRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
 
 class AccountController extends Controller
 {
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function index()
     {
         $user = auth()->user();
+
         return view('admin.account.index', compact('user'));
     }
-
 
     /**
      * Update the authenticated user's account
      *
-     * @param  \App\Http\Requests\Admin\UpdateAccountRequest  $request
-     * @return \Illuminate\Http\RedirectResponse
+     * @return RedirectResponse
      */
     public function update(UpdateAccountRequest $request)
     {
