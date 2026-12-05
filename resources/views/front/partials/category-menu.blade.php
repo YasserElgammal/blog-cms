@@ -23,13 +23,15 @@
                 show() {
                     clearTimeout(this.timeout);
                     this.open = true;
+                    $dispatch('category-hover', { id: {{ $category->id }}, level: {{ $level }} });
                 },
                 hide() {
                     this.timeout = setTimeout(() => {
                         this.open = false;
-                    }, 350);
+                    }, 200);
                 }
             }"
+            @category-hover.window="if ($event.detail.level === {{ $level }} && $event.detail.id !== {{ $category->id }}) { clearTimeout(timeout); open = false; }"
             @mouseenter="show()"
             @mouseleave="hide()">
 
