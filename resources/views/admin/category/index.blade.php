@@ -1,18 +1,16 @@
 <x-admin-layout>
-    <div class="w-full min-h-screen bg-gray-50 flex flex-col">
-        <main class="flex-grow p-8">
-            <!-- Page Header -->
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <h1 class="text-3xl font-semibold text-gray-800">Categories</h1>
-                    <p class="text-gray-500">Manage and organize your categories efficiently.</p>
-                </div>
-                <button
-                    onclick="location.href='{{ route('admin.category.create') }}'"
-                    class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg shadow hover:bg-blue-700 transition">
-                    <i class="fas fa-plus mr-2"></i> Add Category
-                </button>
+    <div class="space-y-6">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-semibold text-gray-800">Categories</h1>
+                <p class="text-sm text-gray-500 mt-1">Manage and organize your categories efficiently.</p>
             </div>
+            <a href="{{ route('admin.category.create') }}"
+                class="shrink-0 self-start sm:self-auto inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg shadow hover:bg-blue-700 transition">
+                <i class="fas fa-plus mr-2"></i> Add Category
+            </a>
+        </div>
 
             <!-- Table -->
             <div class="bg-white shadow-sm rounded-xl overflow-hidden border border-gray-100">
@@ -69,6 +67,6 @@
                     </table>
                 </div>
             </div>
-        </main>
+        </div>
     </div>
 </x-admin-layout>

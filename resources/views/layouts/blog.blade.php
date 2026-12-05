@@ -50,13 +50,21 @@
     @endif
 
     {{-- Top Bar --}}
-    <nav class="w-full bg-blue-600 border-b shadow-sm">
-        <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <nav x-data="{ mobileNav: false }" class="sticky top-0 z-40 w-full bg-blue-600/95 backdrop-blur border-b border-blue-700/30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
 
-            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-4 sm:gap-6">
+                {{-- Mobile Menu Toggle --}}
+                @if ($pages_nav->isNotEmpty())
+                    <button @click="mobileNav = !mobileNav"
+                        class="md:hidden p-1.5 rounded-lg text-white/90 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                @endif
+
                 {{-- Logo --}}
                 <a href="{{ route('webhome') }}"
-                    class="font-semibold text-white text-lg hover:text-slate-100 transition-colors">
+                    class="font-bold text-white text-lg tracking-tight hover:text-blue-100 transition-colors">
                     {{ config('app.name') }}
                 </a>
 
@@ -65,10 +73,10 @@
                     @foreach ($pages_nav as $page)
                         <li>
                             <a href="{{ route('page.show', $page->slug) }}"
-                                class="transition-colors
+                                class="px-2.5 py-1.5 rounded-lg transition-colors
                                 {{ request()->routeIs('page.show') && request('slug') == $page->slug
-                                    ? 'text-white font-semibold'
-                                    : 'text-slate-100/90 hover:text-white' }}">
+                                    ? 'bg-white/15 text-white font-semibold'
+                                    : 'text-slate-100/90 hover:text-white hover:bg-white/10' }}">
                                 {{ $page->name }}
                             </a>
                         </li>
@@ -124,8 +132,7 @@
                     {{-- Admin Dashboard --}}
                     @can('admin-login')
                         <a href="{{ route('admin.index') }}"
-                            class="px-4 py-2 bg-green-500 text-white text-sm font-semibold rounded-lg shadow-sm
-                        hover:bg-green-600 transition">
+                            class="px-3 py-1.5 sm:px-4 sm:py-2 bg-emerald-500 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm hover:bg-emerald-600 transition">
                             Dashboard
                         </a>
                     @endcan
@@ -134,23 +141,20 @@
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
                         <button
-                            class="px-4 py-2 bg-red-500 text-white text-sm font-semibold rounded-lg shadow
-                        hover:bg-red-600 transition">
+                            class="px-3 py-1.5 sm:px-4 sm:py-2 bg-red-500 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm hover:bg-red-600 transition">
                             Logout
                         </button>
                     </form>
                 @else
                     {{-- Register --}}
                     <a href="{{ route('register') }}"
-                        class="px-4 py-2 bg-blue-100 text-blue-800 text-sm font-semibold rounded-lg shadow-sm
-                    hover:bg-blue-200 transition">
+                        class="px-3 py-1.5 sm:px-4 sm:py-2 bg-blue-100 text-blue-800 text-xs sm:text-sm font-semibold rounded-lg shadow-sm hover:bg-blue-200 transition">
                         Register
                     </a>
 
                     {{-- Login --}}
                     <a href="{{ route('login') }}"
-                        class="px-4 py-2 bg-blue-500 text-white text-sm font-semibold rounded-lg shadow
-hover:bg-blue-400 transition">
+                        class="px-3 py-1.5 sm:px-4 sm:py-2 bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm hover:bg-blue-400 transition">
                         Login
                     </a>
 
@@ -158,14 +162,27 @@ hover:bg-blue-400 transition">
 
             </div>
         </div>
+
+        {{-- Mobile Nav Drawer --}}
+        @if ($pages_nav->isNotEmpty())
+            <div x-show="mobileNav" x-transition style="display: none;"
+                class="md:hidden border-t border-white/10 bg-blue-700/95 px-4 py-3 space-y-1">
+                @foreach ($pages_nav as $page)
+                    <a href="{{ route('page.show', $page->slug) }}"
+                        class="block px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('page.show') && request('slug') == $page->slug ? 'bg-white/15 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white' }}">
+                        {{ $page->name }}
+                    </a>
+                @endforeach
+            </div>
+        @endif
     </nav>
 
 
     {{-- Site Header --}}
-    <header class="bg-white border-b">
-        <div class="max-w-7xl mx-auto px-6 py-10 text-center">
-            <h1 class="text-4xl font-bold text-gray-800">{{ $setting->site_name }}</h1>
-            <p class="mt-2 text-gray-500 text-sm">
+    <header class="bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 text-center">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">{{ $setting->site_name }}</h1>
+            <p class="mt-2.5 text-slate-500 text-sm sm:text-base max-w-2xl mx-auto">
                 {{ $setting->description }}
             </p>
         </div>
